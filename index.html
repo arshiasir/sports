@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامه بدنسازی — عرشیا الماس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #12161f;
+      --surface-hover: #181e2a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-border: rgba(52, 211, 153, 0.32);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.28);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, rgba(24, 30, 42, 0.9) 0%, rgba(18, 22, 31, 0.9) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Sticky Controls */
+    .controls {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px;
+      margin-bottom: 22px;
+      background: rgba(18, 22, 31, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      color: #062117;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(6, 33, 23, 0.16);
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Day Section Heading (shown in "All" view) */
+    .day-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .day-heading:first-child {
+      margin-top: 4px;
+    }
+
+    .day-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Exercise Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 14px 12px 44px;
+      }
+      .header {
+        padding: 14px 16px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+      }
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .title-group h1 {
+        font-size: 1.22rem;
+      }
+      .meta-pills {
+        width: 100%;
+        gap: 6px;
+      }
+      .pill {
+        font-size: 0.76rem;
+        padding: 4px 10px;
+      }
+      .controls {
+        top: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 0.82rem;
+        padding: 7px 12px;
+        border-radius: 10px;
+      }
+      .progress-group {
+        justify-content: space-between;
+        padding: 6px 4px 2px;
+        border-top: 1px solid var(--border);
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Exercise Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card.done {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.05) 0%, var(--surface) 100%);
+    }
+
+    .card.done .media-wrap img {
+      opacity: 0.55;
+      filter: grayscale(35%);
+    }
+
+    .media-wrap {
+      position: relative;
+      background: #ffffff;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .media-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .row-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 12, 16, 0.82);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    .sets-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      direction: ltr;
+      background: rgba(10, 12, 16, 0.88);
+      color: var(--accent);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .card.done .card-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .en-name {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      text-transform: capitalize;
+    }
+
+    .card-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 8px;
+      padding: 6px 10px;
+      line-height: 1.5;
+    }
+
+    .unconfirmed-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .done-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .done-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card.done .done-btn {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 7, 11, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-media {
+      background: #ffffff;
+      aspect-ratio: 1 / 1;
+      max-height: 62vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-content {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-sets {
+      direction: ltr;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .modal-close {
+      font-family: inherit;
+      margin-top: 6px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1 id="program-title">برنامه بدنسازی</h1>
+        </div>
+        <div class="meta-pills">
+          <span class="pill">ورزشکار: <strong id="athlete-name">عرشیا الماس</strong></span>
+          <span class="pill">تاریخ: <strong id="program-date" dir="ltr">9.14</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="controls" aria-label="انتخاب روز تمرین">
+      <div class="tabs" id="day-tabs"></div>
+      <div class="progress-group">
+        <span id="progress-text">۰ / ۰ انجام شده</span>
+        <button class="reset-btn" id="reset-btn" type="button" hidden>بازنشانی</button>
+      </div>
+    </nav>
+
+    <main id="workout-root"></main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <span class="modal-sets" id="modal-sets"></span>
+        </div>
+        <div class="en-name" id="modal-en"></div>
+        <div class="card-note" id="modal-note" hidden></div>
+        <button class="modal-close" id="modal-close" type="button">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CDN_BASE = 'https://cdn.jsdelivr.net/gh/omercotkd/exercises-gifs@main/assets/';
+    const RAW_BASE = 'https://raw.githubusercontent.com/omercotkd/exercises-gifs/main/assets/';
+
+    const WORKOUT_DATA = {
+      header: {
+        title: 'برنامه بدنسازی',
+        full_name: 'عرشیا الماس',
+        date: '9.14',
+        health_status: 'گردن و کمر و پا؟',
+        health_status_notes: 'خط دوم وضعیت سلامت هنوز قطعی نشده است'
+      },
+      footer_notes: {
+        description: 'توجه: استفاده از توپ و لوپ دور زانو؛ توپ را محکم نگه دارید یا زانوها را از هم دور کنید.',
+        confirmed: true
+      },
+      days: [
+        {
+          key: 'Sunday',
+          label: 'یکشنبه',
+          exercises: [
+            { id: 'sun-1', row: '1', name: 'لانج متناوب', en: 'Forward Lunge', sets_reps: '4×12', notes: null, confirmed: true, gifId: '3470' },
+            { id: 'sun-2', row: '2', name: 'گابلت اسکوات', en: 'Goblet Squat', sets_reps: '3×12', notes: null, confirmed: true, gifId: '0534' },
+            { id: 'sun-3', row: '3', name: 'ساق پا نشسته D', en: 'Dumbbell Seated Calf Raise', sets_reps: '3×15', notes: 'حرف D مشخص‌کننده نوع اجرا/تجهیزات (دمبل یا دستگاه) طبق برنامه', confirmed: true, gifId: '1379' },
+            { id: 'sun-4', row: '4', name: 'ساق پا ایستاده', en: 'Standing Calf Raise', sets_reps: '3×15', notes: null, confirmed: true, gifId: '1373' },
+            { id: 'sun-5', row: '5', name: 'جلو پا کتل بل', en: 'Kettlebell Front Squat', sets_reps: '3×12', notes: null, confirmed: true, gifId: '0533' },
+            { id: 'sun-6-7', row: '6–7', name: 'پشت پا نشسته سیم کش', en: 'Seated Leg Curl', sets_reps: '3×12', notes: 'ترکیب ردیف ۶ (پشت پا نشسته) و ردیف ۷ (سیم کش) طبق برنامه', confirmed: true, gifId: '0599' },
+            { id: 'sun-8', row: '8', name: 'برجا جامپ', en: 'Jump Squat', sets_reps: '3×12', notes: null, confirmed: true, gifId: '0514' },
+            { id: 'sun-9', row: '9', name: 'سوئینگ کتل بل', en: 'Kettlebell Swing', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0549' },
+            { id: 'sun-10', row: '10', name: 'پرس سینه H', en: 'Barbell Bench Press', sets_reps: '3×12', notes: 'حرف H طبق ثبت برنامه (هالتر)', confirmed: true, gifId: '0025' },
+            { id: 'sun-11', row: '11', name: 'پرس بالا سینه D', en: 'Dumbbell Incline Bench Press', sets_reps: '4×12', notes: 'حرف D طبق ثبت برنامه (دمبل)', confirmed: true, gifId: '0314' },
+            { id: 'sun-12', row: '12', name: 'فلای D', en: 'Dumbbell Fly', sets_reps: '4×10', notes: 'حرف D طبق ثبت برنامه (دمبل)', confirmed: true, gifId: '0308' },
+            { id: 'sun-13', row: '13', name: 'کرانچ U', en: 'Floor Crunch', sets_reps: '3×12', notes: 'حرف U طبق ثبت برنامه', confirmed: true, gifId: '0274' },
+            { id: 'sun-14', row: '14', name: 'هیل ساید', en: 'Alternate Heel Touchers', sets_reps: '3×12', notes: null, confirmed: true, gifId: '0006' }
+          ]
+        },
+        {
+          key: 'Tuesday',
+          label: 'سه‌شنبه',
+          exercises: [
+            { id: 'tue-1', row: '1', name: 'سومو اسکوات', en: 'Sumo Squat', sets_reps: '4×12', notes: null, confirmed: true, gifId: '3142' },
+            { id: 'tue-2', row: '2', name: 'ددلیفت رومانیایی', en: 'Dumbbell Romanian Deadlift', sets_reps: '3×12', notes: null, confirmed: true, gifId: '1459' },
+            { id: 'tue-3', row: '3', name: 'بلغاری اسکوات', en: 'Bulgarian Split Squat', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0410' },
+            { id: 'tue-4', row: '4', name: 'پلانک جک', en: 'Dynamic Front Plank', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0464' },
+            { id: 'tue-5', row: '5', name: 'پلانک بت آرمی', en: 'Plank Shoulder Tap', sets_reps: '3×10', notes: null, confirmed: true, gifId: '3239' },
+            { id: 'tue-6', row: '6', name: 'پلانک جابجایی وزنه', en: 'Weighted Front Plank', sets_reps: '3×10', notes: null, confirmed: true, gifId: '2135' },
+            { id: 'tue-7', row: '7', name: 'نشر روبرو', en: 'Dumbbell Front Raise', sets_reps: '4×12', notes: null, confirmed: true, gifId: '0310' },
+            { id: 'tue-8', row: '8', name: 'نشر جانب', en: 'Dumbbell Lateral Raise', sets_reps: '4×12', notes: null, confirmed: true, gifId: '0334' },
+            { id: 'tue-9', row: '9', name: 'پرس سرشانه', en: 'Dumbbell Seated Shoulder Press', sets_reps: '4×10', notes: null, confirmed: true, gifId: '0405' },
+            { id: 'tue-10', row: '10', name: 'پلاور یا عقب بردن دست', en: 'Dumbbell Pullover', sets_reps: '4×12', notes: null, confirmed: true, gifId: '0375' },
+            { id: 'tue-11', row: '11', name: 'چوب دست صاف', en: 'Chest & Shoulder Mobility Stretch', sets_reps: '4×12', notes: null, confirmed: true, gifId: '1271' },
+            { id: 'tue-12', row: '12', name: 'چین تاک گردن', en: 'Neck Mobility / Chin Tuck', sets_reps: '4×10', notes: null, confirmed: true, gifId: '1403' },
+            { id: 'tue-13', row: '13', name: 'سوپرمن', en: 'Floor Lower Back Extension', sets_reps: '3×30s', notes: '۳ ست ۳۰ ثانیه‌ای', confirmed: true, gifId: '1352' },
+            { id: 'tue-14', row: '14', name: 'سوپرمن دست', en: 'Prone Swimmer / Superman Arms', sets_reps: '3×30s', notes: '۳ ست ۳۰ ثانیه‌ای (ادامه الگوی زمان ردیف ۱۳ و ۱۵)', confirmed: true, gifId: '3433' },
+            { id: 'tue-15', row: '15', name: 'بالا پایین؟', en: 'Flutter Kicks', sets_reps: '3×30s', notes: '۳ ست ۳۰ ثانیه‌ای؛ نام دقیق حرکت نیاز به تایید دارد', confirmed: false, gifId: '0459' }
+          ]
+        },
+        {
+          key: 'Thursday',
+          label: 'پنج‌شنبه',
+          exercises: [
+            { id: 'thu-1', row: '1', name: 'کیک بک پا صاف؟', en: 'Cable Standing Hip Extension', sets_reps: '3×12', notes: 'در انتظار تایید', confirmed: false, gifId: '0228' },
+            { id: 'thu-2', row: '2', name: 'کیک بک ساید پا صاف؟', en: 'Side Hip Abduction', sets_reps: '3×12', notes: 'در انتظار تایید', confirmed: false, gifId: '0710' },
+            { id: 'thu-3', row: '3', name: 'استپ تک دست؟', en: 'Dumbbell Step-Up', sets_reps: '3×15', notes: 'در انتظار تایید', confirmed: false, gifId: '0431', useRaw: true },
+            { id: 'thu-4', row: '4', name: 'لت دست باز', en: 'Cable Wide-Grip Lat Pulldown', sets_reps: '4×12', notes: null, confirmed: true, gifId: '0150' },
+            { id: 'thu-5', row: '5', name: 'قایقی V؟', en: 'Cable Seated Row (V-Grip)', sets_reps: '4×12', notes: 'در انتظار تایید', confirmed: false, gifId: '0861' },
+            { id: 'thu-6', row: '6', name: 'پول آور دست T؟', en: 'Cable Straight-Arm Pulldown', sets_reps: '3×15', notes: 'در انتظار تایید', confirmed: false, gifId: '0238' },
+            { id: 'thu-7', row: '7', name: 'جلو بازو چکشی', en: 'Dumbbell Hammer Curl', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0313' },
+            { id: 'thu-8', row: '8', name: 'جلو بازو سیم کش', en: 'Cable Biceps Curl', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0868' },
+            { id: 'thu-9', row: '9', name: 'پشت بازو سیم کش', en: 'Cable Triceps Pushdown', sets_reps: '3×15', notes: null, confirmed: true, gifId: '0201' },
+            { id: 'thu-10', row: '10', name: 'پشت بازو بالا سر دمبل؟', en: 'Dumbbell Overhead Triceps Extension', sets_reps: '3×10', notes: 'در انتظار تایید', confirmed: false, gifId: '0430' },
+            { id: 'thu-13', row: '13', name: 'دد باگ؟', en: 'Dead Bug', sets_reps: '3×10', notes: 'در انتظار تایید', confirmed: false, gifId: '0276' },
+            { id: 'thu-14', row: '14', name: 'برد داگ / پره دد باگ؟', en: 'All-Fours Core Extension', sets_reps: '3×12', notes: 'در انتظار تایید', confirmed: false, gifId: '1512' },
+            { id: 'thu-15', row: '15', name: 'کولر؟', en: 'Ab Wheel Rollout', sets_reps: '3×12', notes: 'در انتظار تایید', confirmed: false, gifId: '0857' }
+          ]
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'arshia_workout_done_v1';
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeDay = 'Sunday';
+
+    const toFaDigits = (str) => String(str).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    const getGifUrl = (ex) => (ex.useRaw ? RAW_BASE : CDN_BASE) + ex.gifId + '.gif';
+    const getFallbackUrl = (ex) => RAW_BASE + ex.gifId + '.gif';
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    }
+
+    function renderHeader() {
+      document.getElementById('program-title').textContent = WORKOUT_DATA.header.title;
+      document.getElementById('athlete-name').textContent = WORKOUT_DATA.header.full_name;
+      document.getElementById('program-date').textContent = WORKOUT_DATA.header.date;
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('day-tabs');
+      const totalAll = WORKOUT_DATA.days.reduce((acc, d) => acc + d.exercises.length, 0);
+
+      const items = [
+        ...WORKOUT_DATA.days.map((d) => ({ key: d.key, label: d.label, count: d.exercises.length })),
+        { key: 'All', label: 'همه روزها', count: totalAll }
+      ];
+
+      tabsEl.innerHTML = items
+        .map(
+          (item) => `
+          <button
+            type="button"
+            class="tab-btn ${activeDay === item.key ? 'active' : ''}"
+            data-day="${item.key}"
+          >
+            <span>${item.label}</span>
+            <span class="tab-count">${toFaDigits(item.count)}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      tabsEl.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDay = btn.dataset.day;
+          renderTabs();
+          renderExercises();
+        });
+      });
+    }
+
+    function createCardHTML(ex) {
+      const isDone = doneSet.has(ex.id);
+      const src = getGifUrl(ex);
+      const fallback = getFallbackUrl(ex);
+
+      return `
+        <article class="card ${isDone ? 'done' : ''}" data-id="${ex.id}">
+          <div class="media-wrap" data-zoom="${ex.id}" title="برای بزرگ‌نمایی کلیک کنید">
+            <img
+              src="${src}"
+              alt="${ex.name}"
+              loading="lazy"
+              decoding="async"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallback}';}"
+            />
+            <span class="row-badge">ردیف ${toFaDigits(ex.row)}</span>
+            <span class="sets-badge">${ex.sets_reps}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">${ex.name}</h3>
+            </div>
+            <div class="en-name">${ex.en}</div>
+            ${!ex.confirmed ? '<span class="unconfirmed-tag">نیاز به تایید</span>' : ''}
+            ${ex.notes ? `<p class="card-note">${ex.notes}</p>` : ''}
+            <div class="card-footer">
+              <button type="button" class="done-btn" data-toggle="${ex.id}">
+                <span>${isDone ? '✓ انجام شد' : 'علامت انجام شد'}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function getVisibleDays() {
+      if (activeDay === 'All') return WORKOUT_DATA.days;
+      return WORKOUT_DATA.days.filter((d) => d.key === activeDay);
+    }
+
+    function updateProgress() {
+      const visibleExercises = getVisibleDays().flatMap((d) => d.exercises);
+      const doneCount = visibleExercises.filter((ex) => doneSet.has(ex.id)).length;
+      document.getElementById('progress-text').textContent =
+        `${toFaDigits(doneCount)} / ${toFaDigits(visibleExercises.length)} انجام شده`;
+
+      const resetBtn = document.getElementById('reset-btn');
+      resetBtn.hidden = doneCount === 0;
+    }
+
+    function findExerciseById(id) {
+      for (const day of WORKOUT_DATA.days) {
+        const found = day.exercises.find((e) => e.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function openModal(ex) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const img = document.getElementById('modal-img');
+      img.dataset.fb = '';
+      img.src = getGifUrl(ex);
+      img.alt = ex.name;
+      img.onerror = () => {
+        if (!img.dataset.fb) {
+          img.dataset.fb = '1';
+          img.src = getFallbackUrl(ex);
+        }
+      };
+
+      document.getElementById('modal-title').textContent = ex.name;
+      document.getElementById('modal-sets').textContent = ex.sets_reps;
+      document.getElementById('modal-en').textContent = ex.en;
+
+      const noteEl = document.getElementById('modal-note');
+      if (ex.notes) {
+        noteEl.textContent = ex.notes;
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
+
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderExercises() {
+      const root = document.getElementById('workout-root');
+      const days = getVisibleDays();
+
+      root.innerHTML = days
+        .map(
+          (day) => `
+          ${activeDay === 'All' ? `<h2 class="day-heading">${day.label}</h2>` : ''}
+          <section class="grid" aria-label="تمرین‌های ${day.label}">
+            ${day.exercises.map(createCardHTML).join('')}
+          </section>
+        `
+        )
+        .join('');
+
+      root.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggle;
+          if (doneSet.has(id)) doneSet.delete(id);
+          else doneSet.add(id);
+          saveDone();
+          renderExercises();
+        });
+      });
+
+      root.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const ex = findExerciseById(el.dataset.zoom);
+          if (ex) openModal(ex);
+        });
+      });
+
+      updateProgress();
+    }
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      const visibleIds = getVisibleDays().flatMap((d) => d.exercises.map((e) => e.id));
+      visibleIds.forEach((id) => doneSet.delete(id));
+      saveDone();
+      renderExercises();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    renderHeader();
+    renderTabs();
+    renderExercises();
+  </script>
+</body>
+</html>
